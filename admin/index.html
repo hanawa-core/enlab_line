@@ -298,6 +298,38 @@
 </style>
 </head>
 <body>
+<!-- 管理画面の切り替え（5つの管理画面で共通の帯。項目を変えるときは5か所ともそろえる：
+     coredesign-online / tpa-online の src/components/AdminSwitcher.tsx、team-online の src/admin.html、
+     tpa-liff / enlab_line の admin/index.html） -->
+<nav id="cdSwitch" data-current="enlab" aria-label="管理画面の切り替え"></nav>
+<style>
+#cdSwitch{display:flex;align-items:center;gap:4px;overflow-x:auto;white-space:nowrap;background:#16181C;padding:5px 10px;scrollbar-width:none;
+  font:600 12px/1.2 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;letter-spacing:.02em;position:relative;z-index:40}
+#cdSwitch::-webkit-scrollbar{display:none}
+#cdSwitch .cs-l{color:rgba(255,255,255,.45);font-size:11px;margin-right:4px}
+#cdSwitch a,#cdSwitch b{display:inline-block;padding:5px 11px;border-radius:999px;text-decoration:none}
+#cdSwitch a{color:rgba(255,255,255,.75)}
+#cdSwitch a:hover{background:rgba(255,255,255,.12);color:#fff}
+#cdSwitch b{background:#fff;color:#16181C}
+</style>
+<script>
+(function(){
+  var L=[
+    ['cd','CORE DESIGN オンライン','https://coredesign-online.s-hanawa.workers.dev/'],
+    ['tpa','TPA オンライン','https://tpa-online.s-hanawa.workers.dev/'],
+    ['team','チーム','https://team-online.s-hanawa.workers.dev/admin'],
+    ['tpaline','TPA公式LINE','https://hanawa-core.github.io/tpa-liff/admin/'],
+    ['enlab','エンラボ公式LINE','https://hanawa-core.github.io/enlab_line/admin/']
+  ];
+  var el=document.getElementById('cdSwitch'); if(!el) return;
+  var cur=el.getAttribute('data-current');
+  el.innerHTML='<span class="cs-l">管理画面</span>'+L.map(function(x){
+    return x[0]===cur ? '<b aria-current="page">'+x[1]+'</b>' : '<a href="'+x[2]+'">'+x[1]+'</a>';
+  }).join('');
+  var on=el.querySelector('b'); if(on && on.scrollIntoView) try{ on.scrollIntoView({inline:'center',block:'nearest'}) }catch(e){}
+})();
+</script>
+
 
 <div id="gate" class="gate">
   <h2>エンラボ 会員ダッシュボード</h2>
